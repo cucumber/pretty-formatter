@@ -3,8 +3,7 @@ import type { WriteStream } from 'node:tty'
 type TerminalWriter = (...args: Array<unknown>) => boolean
 
 export type InterferenceConfig =
-  | { mode: 'passthrough' }
-  | { mode: 'suppress'; streams: ReadonlyArray<WriteStream> }
+  { mode: 'passthrough' } | { mode: 'suppress'; streams: ReadonlyArray<WriteStream> }
 
 export class InterferenceInterceptor {
   private readonly acquired: Map<WriteStream, TerminalWriter> = new Map()
